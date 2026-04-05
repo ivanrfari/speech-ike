@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iké Asistencia — Guía de Ventas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00c26a;
+    --verde-dark: #009e54;
+    --verde-light: #e6fff4;
+    --negro: #0d0d0d;
+    --gris: #4a4a4a;
+    --gris-claro: #f5f5f5;
+    --blanco: #ffffff;
+    --naranja: #ff6b35;
+    --azul: #1a3a6b;
+    --amarillo: #ffd000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    line-height: 1.65;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a2a1a 100%);
+    border-bottom: 3px solid var(--verde);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,194,106,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(0,194,106,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--verde);
+    color: var(--negro);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .header h1 span { color: var(--verde); }
+  .header p {
+    color: #aaa;
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 24px 20px;
+    background: #111;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    color: #aaa;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    background: var(--verde);
+    color: var(--negro);
+    border-color: var(--verde);
+  }
+
+  /* MAIN */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-top: 60px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .section-label .icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-label h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .section-label p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 2px;
+  }
+
+  /* COBERTURAS CARD */
+  .cobertura-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .cobertura-card {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 22px 20px;
+    transition: border-color 0.2s;
+  }
+  .cobertura-card:hover { border-color: var(--verde); }
+  .cobertura-card .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cobertura-card .card-price {
+    font-size: 11px;
+    color: var(--verde);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .cobertura-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cobertura-card ul li {
+    font-size: 13px;
+    color: #bbb;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  .cobertura-card ul li::before {
+    content: '✓';
+    color: var(--verde);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* SPEECH BLOCK */
+  .speech-block {
+    background: #141414;
+    border: 1px solid #252525;
+    border-left: 4px solid var(--verde);
+    border-radius: 0 12px 12px 0;
+    padding: 28px 28px 28px 24px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .speech-block.naranja { border-left-color: var(--naranja); }
+  .speech-block.azul { border-left-color: #4a9fff; }
+  .speech-block.amarillo { border-left-color: var(--amarillo); }
+
+  .speech-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .tag-verde { background: rgba(0,194,106,0.15); color: var(--verde); }
+  .tag-naranja { background: rgba(255,107,53,0.15); color: var(--naranja); }
+  .tag-azul { background: rgba(74,159,255,0.15); color: #4a9fff; }
+  .tag-amarillo { background: rgba(255,208,0,0.15); color: var(--amarillo); }
+
+  .speech-block p {
+    font-size: 14.5px;
+    color: #d0d0d0;
+    line-height: 1.75;
+  }
+  .speech-block strong {
+    color: var(--blanco);
+    font-weight: 500;
+  }
+  .speech-block em {
+    color: #888;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  .speech-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  /* TIPS BOX */
+  .tips-box {
+    background: linear-gradient(135deg, rgba(0,194,106,0.07), rgba(0,194,106,0.03));
+    border: 1px solid rgba(0,194,106,0.25);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+  .tips-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--verde);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tips-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tips-box ul li {
+    font-size: 13.5px;
+    color: #bbb;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tips-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--verde);
+  }
+
+  /* OBJECIONES */
+  .objecion-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) {
+    .objecion-row { grid-template-columns: 1fr; }
+  }
+  .obj-card {
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .obj-card.q {
+    background: rgba(255,107,53,0.08);
+    border: 1px solid rgba(255,107,53,0.2);
+  }
+  .obj-card.a {
+    background: rgba(0,194,106,0.07);
+    border: 1px solid rgba(0,194,106,0.2);
+  }
+  .obj-card .mini-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .obj-card.q .mini-label { color: var(--naranja); }
+  .obj-card.a .mini-label { color: var(--verde); }
+  .obj-card p { font-size: 13.5px; color: #ccc; line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333, transparent);
+    margin: 50px 0;
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">Guía Interna de Ventas · CallCenter</div>
+  <h1>iké Asistencia<br><span>Speeches & Coberturas</span></h1>
+  <p>Material de apoyo para entrevistas y capacitación — Clientes banco Galicia</p>
+</div>
+
+<div class="nav">
+  <a href="#coberturas">📋 Coberturas</a>
+  <a href="#vial">🚗 Vial</a>
+  <a href="#hogar">🏠 Hogar</a>
+  <a href="#mascotas">🐾 Mascotas</a>
+  <a href="#objeciones">💬 Objeciones</a>
+  <a href="#tips">⚡ Tips Pro</a>
+</div>
+
+<div class="container">
+
+  <!-- ======================== COBERTURAS ======================== -->
+  <div class="section" id="coberturas">
+    <div class="section-label">
+      <div class="icon" style="background:rgba(0,194,106,0.15);">📋</div>
+      <div>
+        <h2>Resumen de Coberturas</h2>
+        <p>Tres productos, múltiples planes — conocelos al detalle</p>
+      </div>
+    </div>
+
+    <div class="cobertura-grid">
+      <!-- VIAL -->
+      <div class="cobertura-card">
+        <div class="card-title">🚗 Plan Vial — Urbano</div>
+        <div class="card-price">$24.999/mes</div>
+        <ul>
+          <li>Remolque / grúa: hasta 4 por año (1 por mes)</li>
+          <li>Garantía de llegada en 90 min (zonas urbanas)</li>
+          <li>Mecánica ligera: paso de corriente, cambio de cubiertas, suministro de combustible (hasta 4/año)</li>
+          <li>Extracción de vehículo: hasta 3/año (tope $35.000)</li>
+          <li>Regreso o continuación de viaje: 1/año hasta $14.000</li>
+          <li>Asistencia legal telefónica</li>
+          <li>Tramitel + Conserjería automovilística</li>
+          <li>10% OFF en combustible (lunes, viernes, sáb y dom) — iké+</li>
+          <li>Autos de hasta 10 años de antigüedad</li>
+        </ul>
+      </div>
+
+      <!-- HOGAR BÁSICO -->
+      <div class="cobertura-card">
+        <div class="card-title">🏠 Plan Hogar — Básico</div>
+        <div class="card-price">$35.000/mes</div>
+        <ul>
+          <li>Plomería: hasta 3/año (tope $50.000 c/u)</li>
+          <li>Cerrajería: hasta 3/año (tope $50.000 c/u)</li>
+          <li>Electricista: hasta 3/año (tope $50.000 c/u)</li>
+          <li>Vidriería: hasta 3/año (tope $50.000 c/u)</li>
+          <li>Albañilería: hasta 3/año (tope $50.000 c/u)</li>
+          <li>Gasista: hasta 3/año (tope $50.000 c/u)</li>
+          <li>Club de beneficios iké+ (sin límite)</li>
+          <li>Atención tecnológica telefónica básica</li>
+          <li>Cobertura nacional · 24hs los 365 días</li>
+        </ul>
+      </div>
+
+      <!-- HOGAR FULL -->
+      <div class="cobertura-card">
+        <div class="card-title">🏠 Plan Hogar — Full</div>
+        <div class="card-price">$46.000/mes</div>
+        <ul>
+          <li>Todo lo del Básico, más topes mayores ($70.000 c/u)</li>
+          <li>Handyman: hasta 3/año — 2hs mano de obra + hasta $65.000 en materiales</li>
+          <li>Pantalla protegida: hasta 1/año ($125.000)</li>
+          <li>Consulta online con especialista (sin límite)</li>
+          <li>Configuración remota de equipos electrónicos (sin límite)</li>
+          <li>Atención tecnológica telefónica (sin límite)</li>
+        </ul>
+      </div>
+
+      <!-- MASCOTAS -->
+      <div class="cobertura-card">
+        <div class="card-title">🐾 Plan Mascotas</div>
+        <div class="card-price">Consultar plan según especie y tamaño</div>
+        <ul>
+          <li>Consultas veterinarias presenciales y online</li>
+          <li>Urgencias veterinarias 24hs</li>
+          <li>Vacunación incluida</li>
+          <li>Castración cubierta</li>
+          <li>Intervenciones quirúrgicas</li>
+          <li>+300 prestadores veterinarios en todo el país</li>
+          <li>Guardias y atención a domicilio</li>
+          <li>Análisis y estudios</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== VIAL ======================== -->
+  <div class="section" id="vial">
+    <div class="section-label">
+      <div class="icon" style="background:rgba(0,194,106,0.15);">🚗</div>
+      <div>
+        <h2>Speech — Plan Vial</h2>
+        <p>Para clientes con auto registrado en el banco</p>
+      </div>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Apertura de llamada</div>
+      <div class="speech-title">Enganche inicial — Primeros 20 segundos</div>
+      <p>
+        <strong>"¡Hola, buenas [días/tardes]! ¿Hablo con [nombre del cliente]? Perfecto, [nombre], le llamo de parte de iké Asistencia, que es la empresa de asistencia vial con la que trabaja el Banco Galicia. Le estoy llamando porque como cliente del banco tiene acceso a un beneficio especial en el servicio de grúa y auxilio mecánico, y quería contarle en menos de dos minutos en qué consiste. ¿Me da un segundito?"</strong>
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Presentación del producto</div>
+      <div class="speech-title">El pitch principal — Claro y con gancho</div>
+      <p>
+        <strong>"Le cuento: el plan se llama iké Vial Urbano, y básicamente lo que hace es cubrirlo a usted y a su auto ante cualquier imprevisto en la calle — una pinchadura, la batería que se muere, un desperfecto mecánico, o si necesita la grúa. Lo que diferencia a iké de otras asistencias es que tienen <em>garantía de llegada en 90 minutos</em> en zonas urbanas. Eso es clave, porque cuando se te para el auto en la Panamericana o en plena avenida a las 11 de la noche, no querés esperar tres horas.</strong>
+        <br><br>
+        <strong>El plan incluye hasta cuatro servicios de grúa por año, mecánica ligera, paso de corriente, y si el auto queda fuera de circulación también le cubren el regreso a casa o la continuación del viaje. Todo eso por $24.999 por mes — se debita directamente de la cuenta del banco, sin trámites."</strong>
+        <br><br>
+        <em>(Pausa breve — dejar que el cliente reaccione)</em>
+      </p>
+    </div>
+
+    <div class="speech-block naranja">
+      <div class="speech-tag tag-naranja">Cierre con beneficio extra</div>
+      <div class="speech-title">El gancho del combustible — Úsalo siempre</div>
+      <p>
+        <strong>"Y hay algo más que me parece interesante contarle: al activar el plan, entra al club iké+, que le da un 10% de descuento en combustible los lunes, viernes, sábados y domingos. Hoy con el precio de la nafta lo que son... ese descuento solo ya le puede compensar una parte del costo del plan mes a mes."</strong>
+      </p>
+    </div>
+
+    <div class="speech-block azul">
+      <div class="speech-tag tag-azul">Cierre — Pregunta de confirmación</div>
+      <div class="speech-title">El cierre suave — No preguntes si quiere, preguntá cómo</div>
+      <p>
+        <strong>"Entonces, [nombre], lo único que necesito para activarlo es confirmar que su vehículo tiene menos de 10 años de antigüedad — ¿es así? Perfecto. ¿Le genero el alta hoy con el débito a la cuenta que ya tiene en Galicia, o prefiere que le enviemos la información por email para que lo vea tranquilo?"</strong>
+        <br><br>
+        <em>→ Siempre ofrecé dos opciones, las dos afirmativas. Nunca preguntes "¿lo quiere o no?"</em>
+      </p>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 Tips clave para el plan Vial</h4>
+      <ul>
+        <li>Activar la imagen del auto parado de noche — ese miedo es el mejor motivador de compra</li>
+        <li>Si el cliente dice que tiene seguro con asistencia, preguntale cuánto tardan y si tienen garantía de tiempo</li>
+        <li>El descuento en nafta es el anzuelo más potente — úsalo para cerrar</li>
+        <li>Siempre aclarar que se puede dar de baja cuando quieran, sin penalidad ni contrato mínimo</li>
+        <li>Resaltar que es el mismo banco el que trabaja con iké — da confianza y legitimidad</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== HOGAR ======================== -->
+  <div class="section" id="hogar">
+    <div class="section-label">
+      <div class="icon" style="background:rgba(255,208,0,0.12);">🏠</div>
+      <div>
+        <h2>Speech — Plan Hogar</h2>
+        <p>Básico y Full — sabé cuándo ofrecer cada uno</p>
+      </div>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Apertura de llamada</div>
+      <div class="speech-title">Enganche inicial — El dolor del imprevisto en casa</div>
+      <p>
+        <strong>"¡Hola, [nombre]! Le llamo de iké Asistencia, que trabaja junto al Banco Galicia para brindarles a sus clientes servicios de asistencia para el hogar. Tengo algo puntual para comentarle que creo le puede ser muy útil, ¿tiene un par de minutos?"</strong>
+        <br><br>
+        <em>(Si dice que tiene poco tiempo:)</em>
+        <br>
+        <strong>"Perfecto, le cuento en 60 segundos y usted me dice."</strong>
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Presentación — Plan Básico</div>
+      <div class="speech-title">El pitch para el plan Básico</div>
+      <p>
+        <strong>"[Nombre], le cuento de qué se trata: iké Hogar es un plan de asistencia para su casa. ¿Qué significa eso? Que si se le rompe una canilla a las 10 de la noche, si se va la luz, si necesita un cerrajero de urgencia porque se quedó sin llaves, o si hay una pérdida de gas, usted llama a un número y nosotros le mandamos un técnico matriculado, sin que tenga que andar buscando en internet a ver quién trabaja, quién cobra un disparate o si el tipo es serio.</strong>
+        <br><br>
+        <strong>El plan Básico cubre plomería, electricidad, cerrajería, gasista, vidriería y albañilería — hasta tres eventos por año por cada rubro, con un tope de $50.000 por servicio. Todo eso por $35.000 al mes, debitado del banco sin complicaciones."</strong>
+      </p>
+    </div>
+
+    <div class="speech-block amarillo">
+      <div class="speech-tag tag-amarillo">Upgrade — Plan Full</div>
+      <div class="speech-title">Cuándo y cómo ofrecer el Full</div>
+      <p>
+        <strong>"Si me permite, le comento también que tenemos el plan Full que agrega algunas cosas muy prácticas: un servicio de Handyman — que es básicamente un mantenimiento general del hogar, colgar cosas, arreglar puertas, esas tareas que uno siempre deja para después — y además cubre la pantalla del celular o tablet si se rompe, hasta $125.000. Ese sale $46.000 por mes."</strong>
+        <br><br>
+        <em>→ Ofrecé el Full cuando el cliente ya aceptó el Básico o mostró mucho interés. No arranques por el más caro salvo que el cliente perfile como premium.</em>
+      </p>
+    </div>
+
+    <div class="speech-block azul">
+      <div class="speech-tag tag-azul">Argumento de valor — El real costo de NO tenerlo</div>
+      <div class="speech-title">El comparador de precios — Muy efectivo</div>
+      <p>
+        <strong>"Para que tenga una referencia: un plomero de urgencia hoy, un domingo a la noche, puede salir entre $80.000 y $150.000 solo en mano de obra. Con el plan, ese servicio está cubierto. Es decir que con una sola urgencia al año el plan ya se pagó solo varias veces."</strong>
+        <br><br>
+        <em>→ Este argumento funciona especialmente bien con clientes mayores o que tienen casa propia. Poné énfasis en el costo real de los imprevistos.</em>
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Cierre — Plan Hogar</div>
+      <div class="speech-title">Pregunta de cierre + derivación a plan</div>
+      <p>
+        <strong>"¿Su vivienda es propia o alquila? [Escuchar respuesta]"</strong>
+        <br><br>
+        <em>Si es propia:</em> <strong>"Perfecto, entonces el plan Básico o el Full le viene muy bien porque todo lo de la casa corre por su cuenta. ¿Le activo el Básico hoy o prefiere el Full con el plus del Handyman?"</strong>
+        <br><br>
+        <em>Si alquila:</em> <strong>"Igual le conviene, porque el cerrajero, el electricista y el gasista siguen siendo responsabilidad suya como inquilino en muchos casos, y el plan lo cubre a usted en el domicilio donde viva."</strong>
+      </p>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 Tips clave para el plan Hogar</h4>
+      <ul>
+        <li>Activar el escenario concreto: "imagínese un domingo a la noche con una pérdida de gas" — eso conecta emocionalmente</li>
+        <li>La cerrajería es el servicio más usado — mencionala siempre porque todos se quedan sin llaves alguna vez</li>
+        <li>Si tienen hijos o familia grande en la casa, el plan se justifica solo con el volumen de uso potencial</li>
+        <li>El plan cubre en todo el territorio nacional, incluso si el cliente está de vacaciones — eso sorprende y suma valor</li>
+        <li>Aclará que los técnicos son matriculados y el trabajo tiene garantía — diferencial clave vs. buscar por Instagram</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== MASCOTAS ======================== -->
+  <div class="section" id="mascotas">
+    <div class="section-label">
+      <div class="icon" style="background:rgba(255,107,53,0.12);">🐾</div>
+      <div>
+        <h2>Speech — Plan Mascotas</h2>
+        <p>El más emocional — Conectá con el amor por los animales</p>
+      </div>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Sondeo previo — Fundamental en Mascotas</div>
+      <div class="speech-title">Antes de hablar del plan, preguntá</div>
+      <p>
+        <strong>"[Nombre], antes de contarle, ¿tiene perro o gato en su casa?"</strong>
+        <br><br>
+        <em>Si dice que sí:</em> <strong>"¡Perfecto! Entonces lo que le tengo para comentar le va a interesar mucho."</strong>
+        <br><br>
+        <em>Si dice que no:</em> <strong>"Entiendo, no hay problema. ¿Tiene hijos o familiar cercano que sí tenga mascota? Porque también puede ser un regalo o un beneficio que le comente."</strong>
+        <br><br>
+        <em>→ Si definitivamente no hay mascota, no insistas. Pasá a otro producto o finalizá la llamada con buena onda.</em>
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-verde">Presentación del producto</div>
+      <div class="speech-title">El pitch — Apelá a la emoción y al bolsillo</div>
+      <p>
+        <strong>"Entonces le cuento: iké tiene un plan de salud para mascotas que funciona como una especie de obra social para su [perro/gato]. ¿Qué significa eso concretamente? Consultas veterinarias, vacunas, castración, urgencias las 24 horas y hasta cirugías — todo incluido en el plan. No paga la consulta de forma individual, no se sorprende con una factura de $200.000 si su mascota necesita una operación de urgencia."</strong>
+        <br><br>
+        <strong>"Tienen más de 300 veterinarios en todo el país, con atención presencial, online y a domicilio. Si le pasa algo a [nombre de la mascota si la mencionó] a las 3 de la mañana, hay guardia disponible."</strong>
+      </p>
+    </div>
+
+    <div class="speech-block naranja">
+      <div class="speech-tag tag-naranja">Argumento emocional + económico</div>
+      <div class="speech-title">El combo que cierra — Amor + Plata</div>
+      <p>
+        <strong>"Hoy en día una sola consulta veterinaria de urgencia sale entre $40.000 y $80.000. Una cirugía puede arrancar en $300.000. El plan le da tranquilidad de que si pasa algo — y con las mascotas siempre pasa algo — usted ya lo tiene cubierto. Eso no tiene precio cuando se trata de un miembro de la familia."</strong>
+        <br><br>
+        <em>→ La palabra "familia" es clave. Los dueños de mascotas reaccionan muy fuerte a eso. Usala con naturalidad, no de manera forzada.</em>
+      </p>
+    </div>
+
+    <div class="speech-block azul">
+      <div class="speech-tag tag-azul">Cierre — Plan Mascotas</div>
+      <div class="speech-title">El cierre directo — Sin vueltas</div>
+      <p>
+        <strong>"¿Su mascota es perro o gato, y más o menos qué tamaño tiene? [Escuchar] Perfecto, con esos datos le puedo indicar el plan exacto y el valor mensual. ¿Le parece bien que lo activemos hoy con el débito de Galicia?"</strong>
+        <br><br>
+        <em>→ Al preguntar por la mascota, el cliente ya está mentalmente comprometido. Ese detalle (tamaño, especie) es el ancla que lleva al cierre.</em>
+      </p>
+    </div>
+
+    <div class="tips-box">
+      <h4>💡 Tips clave para el plan Mascotas</h4>
+      <ul>
+        <li>Si el cliente menciona el nombre de la mascota, úsalo — crea un vínculo inmediato</li>
+        <li>Las urgencias nocturnas son el miedo número uno del dueño de mascotas — activalas en el discurso</li>
+        <li>No hables de "seguro" — hablá de "plan de salud" u "obra social". Es más accesible y menos frío</li>
+        <li>Si dicen "ya lo llevo al veterinario seguido", es perfecto: "entonces más razón para tener el plan, lo va a amortizar enseguida"</li>
+        <li>El plan de mascotas es muy fácil de cruzar con hogar — si tiene mascota, preguntá si tiene casa propia también</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== OBJECIONES ======================== -->
+  <div class="section" id="objeciones">
+    <div class="section-label">
+      <div class="icon" style="background:rgba(255,107,53,0.12);">💬</div>
+      <div>
+        <h2>Manejo de Objeciones</h2>
+        <p>Las más comunes — y cómo darles vuelta sin generar fricción</p>
+      </div>
+    </div>
+
+    <div class="objecion-row">
+      <div class="obj-card q">
+        <div class="mini-label">❌ Objeción</div>
+        <p>"No me interesa, ya tengo asistencia con el seguro del auto."</p>
+      </div>
+      <div class="obj-card a">
+        <div class="mini-label">✅ Respuesta</div>
+        <p><strong>"Entiendo, [nombre]. La diferencia es que muchos seguros tienen asistencia vial, pero no tienen garantía de tiempo de llegada. iké garantiza 90 minutos en zonas urbanas. ¿Su seguro le da eso por escrito?"</strong> <em>(Pausa)</em> <strong>"Además, el 10% en nafta los fines de semana suele compensar una parte del costo."</strong></p>
+      </div>
+    </div>
+
+    <div class="objecion-row">
+      <div class="obj-card q">
+        <div class="mini-label">❌ Objeción</div>
+        <p>"Está muy caro, no lo voy a usar."</p>
+      </div>
+      <div class="obj-card a">
+        <div class="mini-label">✅ Respuesta</div>
+        <p><strong>"Le entiendo. Pero pensémoslo así: un plomero de urgencia un domingo puede salir $100.000 o más. Con el plan, ese servicio está cubierto. Una sola vez que lo use al año, el plan se pagó solo varias veces. Y si no lo usa, es porque todo anduvo bien — eso también es un buen resultado."</strong></p>
+      </div>
+    </div>
+
+    <div class="objecion-row">
+      <div class="obj-card q">
+        <div class="mini-label">❌ Objeción</div>
+        <p>"Quiero pensarlo, me llama en otro momento."</p>
+      </div>
+      <div class="obj-card a">
+        <div class="mini-label">✅ Respuesta</div>
+        <p><strong>"Claro, por supuesto. Le cuento una sola cosa antes: el plan no tiene permanencia mínima ni penalidad. Si en 30 días decide que no lo quiere, lo da de baja sin costo. ¿Qué le parece si lo activamos hoy y lo prueba ese mes? Si no le convence, lo cancela sin problema."</strong></p>
+      </div>
+    </div>
+
+    <div class="objecion-row">
+      <div class="obj-card q">
+        <div class="mini-label">❌ Objeción</div>
+        <p>"¿Esto no es un cargo que me meten sin pedirlo?"</p>
+      </div>
+      <div class="obj-card a">
+        <div class="mini-label">✅ Respuesta</div>
+        <p><strong>"No, para nada, [nombre]. Justamente por eso le estoy llamando — para informarle y que usted decida con toda la información. El servicio se activa únicamente con su conformidad. ¿Le cuento un poco más para que tenga el panorama completo?"</strong></p>
+      </div>
+    </div>
+
+    <div class="objecion-row">
+      <div class="obj-card q">
+        <div class="mini-label">❌ Objeción</div>
+        <p>"No tengo auto / ya no vivo en esa casa / no tengo mascota."</p>
+      </div>
+      <div class="obj-card a">
+        <div class="mini-label">✅ Respuesta</div>
+        <p><strong>"Perfecto, entiendo. Entonces le cuento brevemente otro servicio que puede ser más útil para su situación actual..."</strong> <em>→ Pivoteá al otro producto. Nunca cuelgues sin intentar cruzar con otra cobertura.</em></p>
+      </div>
+    </div>
+
+    <div class="objecion-row">
+      <div class="obj-card q">
+        <div class="mini-label">❌ Objeción</div>
+        <p>"¿Cómo sé que funciona cuando lo necesito?"</p>
+      </div>
+      <div class="obj-card a">
+        <div class="mini-label">✅ Respuesta</div>
+        <p><strong>"Muy buena pregunta. iké tiene 19 años en el mercado, más de 2 millones de usuarios y +1.300 prestadores en todo el país. Es la red de asistencia más grande de Argentina, y el Banco Galicia no elegiría trabajar con alguien que no tenga ese respaldo. Eso habla por sí solo."</strong></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== TIPS PRO ======================== -->
+  <div class="section" id="tips">
+    <div class="section-label">
+      <div class="icon" style="background:rgba(255,208,0,0.12);">⚡</div>
+      <div>
+        <h2>Tips Pro — Técnicas de Venta</h2>
+        <p>Lo que diferencia a un vendedor promedio de uno que cierra</p>
+      </div>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-amarillo">Técnica 1</div>
+      <div class="speech-title">El banco como aval — Úsalo desde el primer segundo</div>
+      <p>
+        Siempre mencioná que el banco Galicia trabaja con iké. El cliente bancario confía en su banco. Si el banco respalda el producto, la resistencia inicial baja dramáticamente. No lo uses solo al inicio — volvé a él cuando haya dudas de credibilidad.
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-amarillo">Técnica 2</div>
+      <div class="speech-title">Nombre + pausa = atención</div>
+      <p>
+        Usar el nombre del cliente al menos 3 veces en la llamada genera conexión. Después de una afirmación importante, hacé una pausa de 2 segundos. El silencio incomoda al cliente y lo empuja a reaccionar — a menudo para decir algo positivo o hacer una pregunta que te permite seguir.
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-amarillo">Técnica 3</div>
+      <div class="speech-title">Nunca preguntes "¿lo quiere?" — Siempre "¿cuál de los dos?"</div>
+      <p>
+        En lugar de "¿le interesa el plan?", decí <strong>"¿prefiere activarlo hoy o que le mande la información por email primero?"</strong>. Las dos opciones llevan al mismo lugar. El cerebro humano responde a tener opciones — se siente menos presionado aunque ambas caminen hacia el sí.
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-amarillo">Técnica 4</div>
+      <div class="speech-title">El "¿me está escuchando?" — Controlá el engagement</div>
+      <p>
+        Cuando el cliente está callado mucho tiempo o da respuestas monosilábicas, interrumpí con una pregunta abierta: <strong>"¿Qué le parece hasta acá?"</strong> o <strong>"¿Tiene algún auto en particular en mente?"</strong>. Esto reactiva la conversación y te da info para personalizar el cierre.
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-amarillo">Técnica 5</div>
+      <div class="speech-title">El cross-selling natural — Siempre intentá un segundo producto</div>
+      <p>
+        Si cerraste Vial, preguntá: <strong>"¿Y tiene casa propia? Porque también tenemos un plan de asistencia para el hogar que muchos clientes combinan con el Vial."</strong> Si vendiste Hogar, preguntá por mascotas. El cliente ya confió en vos una vez — el segundo sí es más fácil.
+      </p>
+    </div>
+
+    <div class="speech-block">
+      <div class="speech-tag tag-amarillo">Técnica 6 — La más importante</div>
+      <div class="speech-title">La despedida — Siempre dejá la puerta abierta</div>
+      <p>
+        Si no cerraste la venta: <strong>"Perfecto, [nombre], lo entiendo. Le voy a dejar mi número de contacto y si en algún momento le surge una urgencia o quiere retomar la consulta, no dude en llamar. Que tenga un excelente día."</strong>
+        <br><br>
+        Nunca cuelgues enojado, apresurado o con frialdad. El cliente que no compró hoy puede comprar la semana que viene — o recomendarte a alguien. La calidez al despedirse es parte del pitch.
+      </p>
+    </div>
+
+    <div class="tips-box" style="margin-top:24px;">
+      <h4>🎯 Frases prohibidas en el callcenter</h4>
+      <ul>
+        <li>"¿Quiere o no quiere?" — Siempre ofrecé alternativas</li>
+        <li>"Es que no entendió bien..." — Nunca hagas sentir al cliente que está equivocado</li>
+        <li>"El plan no cubre eso" (sin dar alternativa) — Siempre redirigí con lo que sí cubre</li>
+        <li>"¿Me escucha?" repetido — Máximo una vez; si no responde, cerrá con amabilidad</li>
+        <li>Hablar muy rápido el precio — pausá antes y después del número para que registre</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
